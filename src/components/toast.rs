@@ -2,19 +2,19 @@ use std::{
     fmt::Display,
     sync::{
         atomic::{AtomicU64, Ordering},
-        OnceLock,
+        LazyLock,
     },
     time::Duration,
 };
 
 use leptos::prelude::*;
 
-static TOASTS: OnceLock<RwSignal<Vec<Toast>>> = OnceLock::new();
+static TOASTS: LazyLock<RwSignal<Vec<Toast>>> = LazyLock::new(|| RwSignal::new(Vec::new()));
 static NEXT_ID: AtomicU64 = AtomicU64::new(1);
 
 #[component]
 pub fn Toasts() -> impl IntoView {
-    let toasts = toasts();
+    let toasts = *TOASTS;
 
     view! {
         <div class="flex fixed right-4 bottom-4 z-50 flex-col gap-2 w-96 pointer-events-none print:hidden max-w-[calc(100vw-2rem)]">
@@ -42,7 +42,7 @@ pub fn Toasts() -> impl IntoView {
 }
 
 pub fn create_toast(info: impl Display) {
-    let toasts = toasts();
+    let toasts = *TOASTS;
     let id = NEXT_ID.fetch_add(1, Ordering::Relaxed);
     let message = format!("{info}");
     toasts.write().push(Toast { id, message });
@@ -52,10 +52,6 @@ pub fn create_toast(info: impl Display) {
         },
         Duration::from_secs(5),
     );
-}
-
-fn toasts() -> RwSignal<Vec<Toast>> {
-    *TOASTS.get_or_init(|| RwSignal::new(Vec::new()))
 }
 
 #[derive(Clone, PartialEq)]
