@@ -1,10 +1,15 @@
 use leptos::prelude::*;
 
-use crate::assets::image;
-use crate::components::{Experience, Link, SidebarSection, SkillItem};
-use crate::content::resume::{EDUCATION, PROJECTS};
-use crate::locale::resume_label;
-use crate::models;
+use crate::{
+    assets::image,
+    components::{AsideSection, Experience, Link, SkillItem},
+    content::{
+        identity::{BIRTH_DATE, EMAIL, LOCATION, NAME, PHOTO, ROLE, WEBSITE},
+        resume::RESUME,
+    },
+    locale::resume_label,
+    models,
+};
 
 fn skill_items(skills: &[models::Skill]) -> impl IntoView {
     skills
@@ -14,12 +19,20 @@ fn skill_items(skills: &[models::Skill]) -> impl IntoView {
         .collect_view()
 }
 
-// TODO: Create a full data model for resume so that it's easy to edit the content or create multiple versions.
+fn text_items(items: &[&str]) -> impl IntoView {
+    items
+        .iter()
+        .copied()
+        .map(|item| view! { <li>{item}</li> })
+        .collect_view()
+}
+
 #[component]
 pub fn Page() -> impl IntoView {
-    document().set_title(&format!("Jesse_Stolk-Software_Engineer-{}", resume_label()));
+    document().set_title(&format!("{}_{}-{}", NAME, ROLE, resume_label()));
 
-    let projects = PROJECTS
+    let projects = RESUME
+        .experience
         .iter()
         .copied()
         .map(|experience| {
@@ -27,7 +40,8 @@ pub fn Page() -> impl IntoView {
         })
         .collect_view();
 
-    let education = EDUCATION
+    let education = RESUME
+        .education
         .iter()
         .copied()
         .map(|experience| {
@@ -37,59 +51,43 @@ pub fn Page() -> impl IntoView {
 
     let personal_details = view! {
         <li>
-            <Link href="https://jessestolk.com" class="text-link" external=true>
-                "jessestolk.com"
+            <Link href=WEBSITE class="text-link" external=true>
+                {WEBSITE}
             </Link>
         </li>
         <li>
-            <a href="mailto:jeus.stolk@gmail.com" class="break-all text-link">
-                "jeus.stolk@gmail.com"
+            <a href=format!("mailto:{}", EMAIL) class="break-all text-link">
+                {EMAIL}
             </a>
         </li>
-        <li>"Birth Date: 10-Nov-1999"</li>
-        <li>"Netherlands, Delft"</li>
+        <li>{format!("Birth Date: {}", BIRTH_DATE)}</li>
+        <li>{LOCATION}</li>
     };
 
-    let programming = skill_items(&[
-        models::Skill::Rust,
-        models::Skill::Cpp,
-        models::Skill::CSharp,
-    ]);
-
-    let version_control = skill_items(&[models::Skill::Git, models::Skill::Perforce]);
-
-    let tools = skill_items(&[models::Skill::ArchLinux, models::Skill::LazyVim]);
-
-    let game_engines = skill_items(&[
-        models::Skill::Bevy,
-        models::Skill::Unreal,
-        models::Skill::Godot,
-    ]);
-
-    let languages = view! {
-        <li>"English: Fluent"</li>
-        <li>"Dutch: Native"</li>
-    };
-
-    let hobbies = view! {
-        <li>"EGYM"</li>
-        <li>"Yoga"</li>
-        <li>"Running"</li>
-        <li>"Board Games"</li>
-    };
+    let sections = RESUME
+        .sections
+        .iter()
+        .copied()
+        .map(|section| match section {
+            models::AsideSection::Skills(section) => view! { <AsideSection title=section.title inline=true children=skill_items(section.skills) /> }
+            .into_any(),
+            models::AsideSection::Text(section) => view! { <AsideSection title=section.title children=text_items(section.items) /> }
+            .into_any(),
+        })
+        .collect_view();
 
     view! {
         <div class="flex overflow-x-auto overscroll-x-contain flex-1 min-h-0 print:overflow-visible">
             <article class="flex flex-col mx-auto ring-1 shrink-0 w-[210mm] ring-line print:min-h-[297mm] print:overflow-hidden print:bg-surface print:ring-0">
                 <header class="flex items-center gap-[8mm] bg-surface-deep px-[12mm] py-[9mm]">
                     <img
-                        src=image("personal-photo.webp")
-                        alt="Portrait of Jesse Stolk"
+                        src=image(PHOTO)
+                        alt=format!("Portrait of {}", NAME)
                         class="object-cover h-[38mm] w-[38mm] shrink-0 rounded-[2mm]"
                     />
                     <div class="flex-1 min-w-0">
-                        <h1 class="font-bold text-[26px] tracking-[0.06em]">"JESSE STOLK"</h1>
-                        <p class="mt-[1.5mm] text-[14px] text-ink-muted">"Software Engineer"</p>
+                        <h1 class="font-bold uppercase text-[26px] tracking-[0.06em]">{NAME}</h1>
+                        <p class="mt-[1.5mm] text-[14px] text-ink-muted">{ROLE}</p>
                     </div>
                     <button
                         class="inline-flex gap-2 items-center py-2 px-3 print:hidden text-[12px] bg-button"
@@ -112,17 +110,8 @@ pub fn Page() -> impl IntoView {
 
                 <div class="flex flex-1">
                     <aside class="w-[68mm] shrink-0 bg-surface-raised px-[7mm] py-[9mm]">
-                        <SidebarSection title="Personal Details" children=personal_details />
-                        <SidebarSection title="Programming" inline=true children=programming />
-                        <SidebarSection
-                            title="Version Control"
-                            inline=true
-                            children=version_control
-                        />
-                        <SidebarSection title="Dev Environment" inline=true children=tools />
-                        <SidebarSection title="Game Engines" inline=true children=game_engines />
-                        <SidebarSection title="Languages" children=languages />
-                        <SidebarSection title="Hobbies" children=hobbies />
+                        <AsideSection title="Personal Details" children=personal_details />
+                        {sections}
                     </aside>
 
                     <div class="flex flex-col flex-1 min-w-0 px-[9mm] py-[8mm]">
@@ -134,8 +123,8 @@ pub fn Page() -> impl IntoView {
                             {projects}
                         </section>
                         <p class="mt-[5mm] text-[13px]">
-                            <Link href="https://jessestolk.com" class="text-link" external=true>
-                                "See jessestolk.com for more info…"
+                            <Link href=WEBSITE class="text-link" external=true>
+                                {format!("See {} for more info…", WEBSITE)}
                             </Link>
                         </p>
 

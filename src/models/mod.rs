@@ -22,6 +22,6 @@ pub use project::{
     ProjectType,
     Showcase,
 };
-pub use resume::{ExperienceData, ExperienceSource};
+pub use resume::{ExperienceData, ExperienceSource, Resume, AsideSection};
 pub use skill::Skill;
 pub use text::TextFragment;

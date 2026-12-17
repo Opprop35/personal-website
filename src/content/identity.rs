@@ -1,0 +1,9 @@
+pub const NAME: &'static str = "Jesse Stolk";
+pub const ROLE: &'static str = "Software Engineer";
+pub const WEBSITE: &'static str = "https://jessestolk.com";
+pub const EMAIL: &'static str = "jeus.stolk@gmail.com";
+pub const BIRTH_DATE: &'static str = "10-Nov-1999";
+pub const LOCATION: &'static str = "Netherlands, Delft";
+pub const PHOTO: &'static str = "personal-photo.webp";
+pub const GITHUB: &'static str = "https://github.com/Opprop35";
+pub const LINKEDIN: &'static str = "https://www.linkedin.com/in/jesse-stolk-b2542a1b7/";

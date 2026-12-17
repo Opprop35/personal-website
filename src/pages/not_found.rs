@@ -1,8 +1,10 @@
 use leptos::prelude::*;
 
+use crate::content::identity::NAME;
+
 #[component]
 pub fn Page() -> impl IntoView {
-    document().set_title("Jesse Stolk - Page Not Found");
+    document().set_title(&format!("{} - Page Not Found", NAME));
 
     view! {
         <div class="flex flex-col gap-6 justify-center items-center py-32 px-6 text-center">

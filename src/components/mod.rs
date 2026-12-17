@@ -19,7 +19,7 @@ pub use link::Link;
 pub use menus::projects_menu::ProjectsMenu;
 pub use paragraphs::{ListParagraph, Paragraphs, TextParagraph};
 pub use project::{ProjectCard, ProjectChapter, ProjectInfo, SmallProjectCard};
-pub use resume::{Experience, SidebarSection, SkillItem};
+pub use resume::{AsideSection, Experience, SkillItem};
 pub use section::Section;
 pub use site_footer::SiteFooter;
 pub use site_header::{NavButton, SiteHeader};

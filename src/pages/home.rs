@@ -2,11 +2,12 @@ use leptos::prelude::*;
 
 use crate::components::{Paragraphs, ProjectCard, Section, SkillCard, SmallProjectCard};
 use crate::content::home::{INTRODUCTION, OLDER_PROJECTS, PROJECTS};
+use crate::content::identity::{NAME, ROLE};
 use crate::models;
 
 #[component]
 pub fn Page() -> impl IntoView {
-    document().set_title("Jesse Stolk - Software Engineer");
+    document().set_title(&format!("{} - {}", NAME, ROLE));
 
     let projects = PROJECTS
         .iter()
@@ -43,10 +44,8 @@ pub fn Page() -> impl IntoView {
                     tabindex="-1"
                 ></iframe>
                 <div class="py-8 px-6 w-full bg-gradient-to-b md:w-6/12 from-surface to-surface-deep">
-                    <h1 class="font-bold tracking-tight text-[2.25em] text-ink">"Jesse Stolk"</h1>
-                    <h2 class="mt-1 font-semibold text-[1.25em] text-ink-muted">
-                        "Software Engineer"
-                    </h2>
+                    <h1 class="font-bold tracking-tight text-[2.25em] text-ink">{NAME}</h1>
+                    <h2 class="mt-1 font-semibold text-[1.25em] text-ink-muted">{ROLE}</h2>
                     <div class="my-[1em] divider" />
                     <Paragraphs
                         paragraphs=&INTRODUCTION

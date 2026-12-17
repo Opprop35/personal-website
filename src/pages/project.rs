@@ -2,12 +2,12 @@ use leptos::prelude::*;
 
 use crate::assets::image;
 use crate::components::{Labeled, Link, ProjectChapter, ProjectInfo, TextParagraph};
+use crate::content::identity::NAME;
 use crate::models;
 
 #[component]
 pub fn Page(project: &'static models::Project) -> impl IntoView {
-    let title = project.title;
-    document().set_title(&format!("Jesse Stolk - {}", title));
+    document().set_title(&format!("{} - {}", NAME, project.title));
 
     let background_class = if project.background.is_some() {
         "bg-fixed bg-cover bg-center bg-no-repeat"
@@ -26,7 +26,7 @@ pub fn Page(project: &'static models::Project) -> impl IntoView {
                     class="absolute inset-0 w-full h-full ring-1 ring-line rounded-default"
                     src=format!("https://www.youtube-nocookie.com/embed/{code}?rel=0")
                     allow="autoplay"
-                    title=format!("Hero video for {title}")
+                    title=format!("Hero video for {}", project.title)
                     tabindex="-1"
                 ></iframe>
             </div>
@@ -55,7 +55,7 @@ pub fn Page(project: &'static models::Project) -> impl IntoView {
         <div class=background_class style=background_style>
             <div class="flex flex-col py-10 px-4 mx-auto w-full max-w-6xl md:py-14 md:px-8">
                 <span class="self-center py-2.5 px-4 max-w-full font-semibold tracking-wide text-center border-t border-x border-line bg-surface-raised text-ink rounded-t-nav">
-                    {title}
+                    {project.title}
                 </span>
                 <article class="flex flex-col gap-8 p-4 bg-gradient-to-b border md:p-8 border-line from-surface-deep/95 to-surface-deep rounded-b-nav">
                     {hero_video}

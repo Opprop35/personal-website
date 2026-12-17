@@ -1,7 +1,7 @@
 use leptos::prelude::*;
 
 #[component]
-pub fn SidebarSection(
+pub fn AsideSection(
     title: &'static str,
     #[prop(optional)] inline: bool,
     children: impl IntoView,
