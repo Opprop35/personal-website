@@ -18,3 +18,25 @@ pub enum Paragraph {
     Text(TextParagraph),
     List(ListParagraph),
 }
+
+impl Paragraph {
+    pub const fn text(fragments: &'static [TextFragment]) -> Self {
+        Self::Text(TextParagraph { fragments })
+    }
+
+    pub const fn list(items: &'static [&'static str]) -> Self {
+        Self::List(ListParagraph { items })
+    }
+}
+
+impl TextParagraph {
+    pub const fn new(fragments: &'static [TextFragment]) -> Self {
+        Self { fragments }
+    }
+}
+
+impl ListParagraph {
+    pub const fn new(items: &'static [&'static str]) -> Self {
+        Self { items }
+    }
+}

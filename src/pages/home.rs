@@ -21,34 +21,28 @@ const OLDER_PROJECTS: [ProjectId; 4] = [
 ];
 
 const INTRODUCTION: [models::Paragraph; 3] = [
-    models::Paragraph::Text(models::TextParagraph {
-        fragments: &[models::TextFragment::Text(
-            "My name is Jesse, I'm a software engineer who has been programming for \
-             roughly nine years.",
-        )],
-    }),
-    models::Paragraph::Text(models::TextParagraph {
-        fragments: &[models::TextFragment::Text(
-            "I spent most of my career on games, game tooling, and learning game engine \
-             architecture. Having said that, recently I'm interested in exploring other areas of \
-             software engineering such as research software engineering and cyber security.",
-        )],
-    }),
-    models::Paragraph::Text(models::TextParagraph {
-        fragments: &[
-            models::TextFragment::Text("My favourite tools at the moment are "),
-            models::TextFragment::skill(models::Skill::Rust),
-            models::TextFragment::Text(", "),
-            models::TextFragment::skill(models::Skill::Bevy),
-            models::TextFragment::Text(", "),
-            models::TextFragment::skill(models::Skill::ArchLinux),
-            models::TextFragment::Text(", and "),
-            models::TextFragment::skill(models::Skill::LazyVim),
-            models::TextFragment::Text(
-                ", but I'm experienced in various other Languages, Game Engines and IDEs as well.",
-            ),
-        ],
-    }),
+    models::Paragraph::text(&[models::TextFragment::text(
+        "My name is Jesse, I'm a software engineer who has been programming for \
+         roughly nine years.",
+    )]),
+    models::Paragraph::text(&[models::TextFragment::text(
+        "I spent most of my career on games, game tooling, and learning game engine \
+         architecture. Having said that, recently I'm interested in exploring other areas of \
+         software engineering such as research software engineering and cyber security.",
+    )]),
+    models::Paragraph::text(&[
+        models::TextFragment::text("My favourite tools at the moment are "),
+        models::TextFragment::skill(models::Skill::Rust),
+        models::TextFragment::text(", "),
+        models::TextFragment::skill(models::Skill::Bevy),
+        models::TextFragment::text(", "),
+        models::TextFragment::skill(models::Skill::ArchLinux),
+        models::TextFragment::text(", and "),
+        models::TextFragment::skill(models::Skill::LazyVim),
+        models::TextFragment::text(
+            ", but I'm experienced in various other Languages, Game Engines and IDEs as well.",
+        ),
+    ]),
 ];
 
 #[component]

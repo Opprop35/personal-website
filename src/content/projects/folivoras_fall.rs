@@ -4,9 +4,11 @@ pub const PROJECT: models::Project = models::Project {
     title: "Folivora's Fall",
     slug: "folivoras-fall",
     card_thumbnail: "ff-thumbnail.webp",
-    main_contributions: models::ListParagraph {
-        items: &["Camera System", "Puzzle Design", "Level Blockout"],
-    },
+    main_contributions: models::ListParagraph::new(&[
+        "Camera System",
+        "Puzzle Design",
+        "Level Blockout",
+    ]),
     background: Some("ff-background.webp"),
     hero_video: Some("0EdXbR93AfQ"),
     badges: &[models::ImageLink {
@@ -29,12 +31,10 @@ pub const PROJECT: models::Project = models::Project {
         skills: &[models::Skill::Unreal, models::Skill::Perforce],
         socials: &[],
     },
-    description: models::TextParagraph {
-        fragments: &[models::TextFragment::Text(
-            "The first big team project I worked on as a student. Folivora's Fall is a stealth \
-            platformer set in a haunted mansion where you play as a sloth. During this project I \
-            mostly focussed on level design and some implementation.",
-        )],
-    },
+    description: models::TextParagraph::new(&[models::TextFragment::text(
+        "The first big team project I worked on as a student. Folivora's Fall is a stealth \
+        platformer set in a haunted mansion where you play as a sloth. During this project I \
+        mostly focussed on level design and some implementation.",
+    )]),
     chapters: &[],
 };

@@ -4,14 +4,12 @@ pub const PROJECT: models::Project = models::Project {
     title: "Attic Panic",
     slug: "attic-panic",
     card_thumbnail: "attic-panic-thumbnail.webp",
-    main_contributions: models::ListParagraph {
-        items: &[
-            "Upgrade System",
-            "Upgrade Design & Implementation",
-            "Upgrade & Gameplay Balancing",
-            "Sound Effects & Audio",
-        ],
-    },
+    main_contributions: models::ListParagraph::new(&[
+        "Upgrade System",
+        "Upgrade Design & Implementation",
+        "Upgrade & Gameplay Balancing",
+        "Sound Effects & Audio",
+    ]),
     background: Some("attic-panic-background.webp"),
     hero_video: Some("NjRhr-QN3SE"),
     badges: &[models::ImageLink {
@@ -50,65 +48,47 @@ pub const PROJECT: models::Project = models::Project {
             },
         ],
     },
-    description: models::TextParagraph {
-        fragments: &[
-                models::TextFragment::Text("A year long student project. Attic Panic is an "),
-                models::TextFragment::StrongText("online multiplayer"),
-                models::TextFragment::Text(
-                " top-down shooter with rogue-like elements. I mainly worked on the upgrade system, \
-                individual upgrades, and replication of upgrades between server & clients.",
-                ),
-        ],
-    },
+    description: models::TextParagraph::new(&[
+        models::TextFragment::text("A year long student project. Attic Panic is an "),
+        models::TextFragment::strong("online multiplayer"),
+        models::TextFragment::text(
+            " top-down shooter with rogue-like elements. I mainly worked on the upgrade system, \
+            individual upgrades, and replication of upgrades between server & clients.",
+        ),
+    ]),
     chapters: &[
         models::Chapter {
             heading: "Upgrades",
             articles: &[
                 models::Article {
                     title: "Upgrade Data",
-                    body: &[
-                        models::Paragraph::Text(models::TextParagraph {
-                            fragments: &[
-                                models::TextFragment::Text(
-                                "While working on the game I redesigned & refactored the upgrade system \
-                                in order to create a smoother data-driven experience for designers. \
-                                This way the upgrades could be balanced & tweaked more easily \
-                                throughout development. I defined Data Assets in C++ which can be \
-                                created in the content browser of Unreal and were automatically \
-                                detected and used by the game's systems. I also created a short video \
-                                for the team explaining how to create these.",
-                                ),
-                            ],
-                        }),
-                    ],
+                    body: &[models::Paragraph::text(&[models::TextFragment::text(
+                        "While working on the game I redesigned & refactored the upgrade system \
+                        in order to create a smoother data-driven experience for designers. \
+                        This way the upgrades could be balanced & tweaked more easily \
+                        throughout development. I defined Data Assets in C++ which can be \
+                        created in the content browser of Unreal and were automatically \
+                        detected and used by the game's systems. I also created a short video \
+                        for the team explaining how to create these.",
+                    )])],
                     showcase: models::Showcase::Video("i1D-GloaSK4"),
                 },
                 models::Article {
                     title: "Upgrade Functionality & Replication",
-                    body: &[
-                        models::Paragraph::Text(models::TextParagraph {
-                            fragments: &[
-                                models::TextFragment::Text(
-                                "I worked on a lot of upgrades for the game and made sure those upgrades \
-                                would replicate properly between the different players.",
-                                )
-                            ],
-                        }),
-                    ],   showcase: models::Showcase::Video("UryKkAPVYIQ"),
+                    body: &[models::Paragraph::text(&[models::TextFragment::text(
+                        "I worked on a lot of upgrades for the game and made sure those upgrades \
+                        would replicate properly between the different players.",
+                    )])],
+                    showcase: models::Showcase::Video("UryKkAPVYIQ"),
                 },
                 models::Article {
                     title: "Upgrade VFX Implementation",
-                    body: &[
-                        models::Paragraph::Text(models::TextParagraph {
-                            fragments: &[
-                                models::TextFragment::Text(
-                                "I worked closely with one of the VFX artists to implement some of the VFX. \
-                                Here you can see such an example we worked on the mine laying animation, \
-                                explosion effect, and Disappear effect.",
-                                )
-                            ],
-                        }),
-                    ],   showcase: models::Showcase::Video("59EkYuxYBVM"),
+                    body: &[models::Paragraph::text(&[models::TextFragment::text(
+                        "I worked closely with one of the VFX artists to implement some of the VFX. \
+                        Here you can see such an example we worked on the mine laying animation, \
+                        explosion effect, and Disappear effect.",
+                    )])],
+                    showcase: models::Showcase::Video("59EkYuxYBVM"),
                 },
             ],
         },

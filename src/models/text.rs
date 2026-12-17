@@ -13,6 +13,18 @@ pub enum TextFragment {
 }
 
 impl TextFragment {
+    pub const fn text(text: &'static str) -> Self {
+        TextFragment::Text(text)
+    }
+
+    pub const fn strong(text: &'static str) -> Self {
+        TextFragment::StrongText(text)
+    }
+
+    pub const fn muted(text: &'static str) -> Self {
+        TextFragment::MutedText(text)
+    }
+
     pub const fn skill(skill: Skill) -> Self {
         TextFragment::Link {
             url: skill.url(),

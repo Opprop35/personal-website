@@ -4,15 +4,13 @@ pub const PROJECT: models::Project = models::Project {
     title: "Duck Side of the Moon",
     slug: "duck-side-of-the-moon",
     card_thumbnail: "dsotm-thumbnail.webp",
-    main_contributions: models::ListParagraph {
-        items: &[
-            "Dialogue System",
-            "Save Game System",
-            "Quest System",
-            "Inventory & Crafting System",
-            "Upgrade System",
-        ],
-    },
+    main_contributions: models::ListParagraph::new(&[
+        "Dialogue System",
+        "Save Game System",
+        "Quest System",
+        "Inventory & Crafting System",
+        "Upgrade System",
+    ]),
     background: Some("dsotm-background.webp"),
     hero_video: Some("jDcsH4LYuCo"),
     badges: &[models::ImageLink {
@@ -51,24 +49,22 @@ pub const PROJECT: models::Project = models::Project {
             },
         ],
     },
-    description: models::TextParagraph {
-        fragments: &[
-            models::TextFragment::Text(
-                "A remake of the original student project. This time it's a cozy adventure game. I \
+    description: models::TextParagraph::new(&[
+        models::TextFragment::text(
+            "A remake of the original student project. This time it's a cozy adventure game. I \
             was the main ",
-            ),
-            models::TextFragment::StrongText("systems & tools programmer"),
-            models::TextFragment::Text(
-                " for the project and built its core systems using a combination of C++ and \
+        ),
+        models::TextFragment::strong("systems & tools programmer"),
+        models::TextFragment::text(
+            " for the project and built its core systems using a combination of C++ and \
             Blueprints. I also helped establish the indie company ",
-            ),
-            models::TextFragment::Link {
-                url: "https://starbrewgames.com/",
-                label: "Starbrew Games",
-            },
-            models::TextFragment::Text(" but left the project and company midway through development."),
-        ],
-    },
+        ),
+        models::TextFragment::Link {
+            url: "https://starbrewgames.com/",
+            label: "Starbrew Games",
+        },
+        models::TextFragment::text(" but left the project and company midway through development."),
+    ]),
     chapters: &[
         models::Chapter {
             heading: "Dialogue",
@@ -76,27 +72,21 @@ pub const PROJECT: models::Project = models::Project {
                 models::Article {
                     title: "Dialogue Trees",
                     body: &[
-                        models::Paragraph::Text(models::TextParagraph {
-                            fragments: &[models::TextFragment::Text(
-                                "In order to build this game's dialogue system I utilized Unreal Engine's \
-                                Instanced UObjects to build a tree of nested dialogue events. These trees \
-                                are built up of:",
-                            )],
-                        }),
-                        models::Paragraph::List(models::ListParagraph {
-                            items: &[
-                                "Flow Control (sequences, selectors, choices, etc.)",
-                                "Conditions (HasItems, IsQuestCompleted, etc.)",
-                                "Events (text, animation, tags/flags, etc.)",
-                            ],
-                        }),
-                        models::Paragraph::Text(models::TextParagraph {
-                            fragments: &[models::TextFragment::Text(
-                                "Flow Control will trigger different child Events based on the Conditions \
-                                those Events have. For example, the selector executes only the first event \
-                                for which all conditions are true.",
-                            )],
-                        }),
+                        models::Paragraph::text(&[models::TextFragment::text(
+                            "In order to build this game's dialogue system I utilized Unreal Engine's \
+                            Instanced UObjects to build a tree of nested dialogue events. These trees \
+                            are built up of:",
+                        )]),
+                        models::Paragraph::list(&[
+                            "Flow Control (sequences, selectors, choices, etc.)",
+                            "Conditions (HasItems, IsQuestCompleted, etc.)",
+                            "Events (text, animation, tags/flags, etc.)",
+                        ]),
+                        models::Paragraph::text(&[models::TextFragment::text(
+                            "Flow Control will trigger different child Events based on the Conditions \
+                            those Events have. For example, the selector executes only the first event \
+                            for which all conditions are true.",
+                        )]),
                     ],
                     showcase: models::Showcase::Image {
                         file_name: "dsotm-dialogue-tree.webp",
@@ -105,45 +95,37 @@ pub const PROJECT: models::Project = models::Project {
                 },
                 models::Article {
                     title: "Blueprintable Dialogue Triggers",
-                    body: &[models::Paragraph::Text(models::TextParagraph {
-                        fragments: &[models::TextFragment::Text(
-                            "To give Designers even more flexibility when working with the system I allowed \
-                            them to create custom events as well. This could simply be done by inheriting \
-                            from a TriggerDialogueEvent as you can see in the video.",
-                        )],
-                    })],
+                    body: &[models::Paragraph::text(&[models::TextFragment::text(
+                        "To give Designers even more flexibility when working with the system I allowed \
+                        them to create custom events as well. This could simply be done by inheriting \
+                        from a TriggerDialogueEvent as you can see in the video.",
+                    )])],
                     showcase: models::Showcase::Video("WeMdvLGzth8"),
                 },
                 models::Article {
                     title: "Details Panel Customization",
-                    body: &[models::Paragraph::Text(models::TextParagraph {
-                        fragments: &[models::TextFragment::Text(
-                            "To make building dialogue trees more user friendly I did some research into \
-                            Details Panel Customization. This allowed me to add color coding, create a more \
-                            compact layout, and add a special wrap button. In the video to the right you \
-                            can see how the tree becomes much more readable thanks to this feature.",
-                        )],
-                    })],
+                    body: &[models::Paragraph::text(&[models::TextFragment::text(
+                        "To make building dialogue trees more user friendly I did some research into \
+                        Details Panel Customization. This allowed me to add color coding, create a more \
+                        compact layout, and add a special wrap button. In the video to the right you \
+                        can see how the tree becomes much more readable thanks to this feature.",
+                    )])],
                     showcase: models::Showcase::Video("GuhgFl8Wt-A"),
                 },
                 models::Article {
                     title: "Typewriter Text Block",
                     body: &[
-                        models::Paragraph::Text(models::TextParagraph {
-                            fragments: &[models::TextFragment::Text(
-                                "I also implemented a text block that had several custom features such as:",
-                            )],
-                        }),
-                        models::Paragraph::List(models::ListParagraph {
-                            items: &[
-                                "Being able to print characters one-by-one while keeping consistent \
-                                text-wrapping.",
-                                "Allowing the creation of animated font materials by packing data in the \
-                                vertex color of each character.",
-                                "Easily changing text style, print interval, and animation duration when \
-                                writing dialogue lines.",
-                            ],
-                        }),
+                        models::Paragraph::text(&[models::TextFragment::text(
+                            "I also implemented a text block that had several custom features such as:",
+                        )]),
+                        models::Paragraph::list(&[
+                            "Being able to print characters one-by-one while keeping consistent \
+                            text-wrapping.",
+                            "Allowing the creation of animated font materials by packing data in the \
+                            vertex color of each character.",
+                            "Easily changing text style, print interval, and animation duration when \
+                            writing dialogue lines.",
+                        ]),
                     ],
                     showcase: models::Showcase::Video("O8jYwwE2SFA"),
                 },
@@ -154,25 +136,19 @@ pub const PROJECT: models::Project = models::Project {
             articles: &[models::Article {
                 title: "Save Game System",
                 body: &[
-                    models::Paragraph::Text(models::TextParagraph {
-                        fragments: &[models::TextFragment::Text(
-                            "I was also responsible for building the game's save game system. \
-                            Implementing features such as:",
-                        )],
-                    }),
-                    models::Paragraph::List(models::ListParagraph {
-                        items: &[
-                            "Saving Placed & Spawned Actors",
-                            "Saving Global Game State",
-                            "Managing Save Game Slots",
-                        ],
-                    }),
-                    models::Paragraph::Text(models::TextParagraph {
-                        fragments: &[models::TextFragment::Text(
-                            "I would've liked to build more robust validation as well but I left the \
-                            team before I could take that task on.",
-                        )],
-                    }),
+                    models::Paragraph::text(&[models::TextFragment::text(
+                        "I was also responsible for building the game's save game system. \
+                        Implementing features such as:",
+                    )]),
+                    models::Paragraph::list(&[
+                        "Saving Placed & Spawned Actors",
+                        "Saving Global Game State",
+                        "Managing Save Game Slots",
+                    ]),
+                    models::Paragraph::text(&[models::TextFragment::text(
+                        "I would've liked to build more robust validation as well but I left the \
+                        team before I could take that task on.",
+                    )]),
                 ],
                 showcase: models::Showcase::Video("f0m2nBT5Vm4"),
             }],
@@ -182,13 +158,11 @@ pub const PROJECT: models::Project = models::Project {
             articles: &[
                 models::Article {
                     title: "Asset Definitions",
-                    body: &[models::Paragraph::Text(models::TextParagraph {
-                        fragments: &[models::TextFragment::Text(
-                            "I used Unreal Engine's Asset Definitions to customize the look of certain types \
-                            of assets in the content browser. For example every Item asset displays the \
-                            same icon used in the in-game UI.",
-                        )],
-                    })],
+                    body: &[models::Paragraph::text(&[models::TextFragment::text(
+                        "I used Unreal Engine's Asset Definitions to customize the look of certain types \
+                        of assets in the content browser. For example every Item asset displays the \
+                        same icon used in the in-game UI.",
+                    )])],
                     showcase: models::Showcase::Image {
                         file_name: "dsotm-item-assets.webp",
                         alt: "Item Assets",
@@ -196,13 +170,11 @@ pub const PROJECT: models::Project = models::Project {
                 },
                 models::Article {
                     title: "Recipe Data Assets",
-                    body: &[models::Paragraph::Text(models::TextParagraph {
-                        fragments: &[models::TextFragment::Text(
-                            "Here you can see what a recipe data asset looks like. You can see the icons also \
-                            show up in here allowing you to see at a glance what ingredients this recipe \
-                            requires.",
-                        )],
-                    })],
+                    body: &[models::Paragraph::text(&[models::TextFragment::text(
+                        "Here you can see what a recipe data asset looks like. You can see the icons also \
+                        show up in here allowing you to see at a glance what ingredients this recipe \
+                        requires.",
+                    )])],
                     showcase: models::Showcase::Image {
                         file_name: "dsotm-recipe-asset.webp",
                         alt: "Recipe Data Asset",

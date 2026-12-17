@@ -4,15 +4,13 @@ pub const PROJECT: models::Project = models::Project {
     title: "Radorian",
     slug: "radorian",
     card_thumbnail: "radorian-thumbnail.webp",
-    main_contributions: models::ListParagraph {
-        items: &[
-            "Third person camera",
-            "3D sprite pipeline & tools",
-            "Custom shaders",
-            "Procedural Geometry",
-            "Dynamic gravity",
-        ],
-    },
+    main_contributions: models::ListParagraph::new(&[
+        "Third person camera",
+        "3D sprite pipeline & tools",
+        "Custom shaders",
+        "Procedural Geometry",
+        "Dynamic gravity",
+    ]),
     background: None,
     hero_video: Some("tbIsz63srjo"),
     badges: &[],
@@ -37,16 +35,14 @@ pub const PROJECT: models::Project = models::Project {
         ],
         socials: &[],
     },
-    description: models::TextParagraph {
-        fragments: &[
-            models::TextFragment::Text("A "),
-            models::TextFragment::StrongText("personal project"),
-            models::TextFragment::Text(
-                " I used to work on in my spare time at university. It's a third person game with an \
+    description: models::TextParagraph::new(&[
+        models::TextFragment::text("A "),
+        models::TextFragment::strong("personal project"),
+        models::TextFragment::text(
+            " I used to work on in my spare time at university. It's a third person game with an \
             experimental art style. I made everything myself from code to art to sound to \
             game design.",
-            ),
-        ],
-    },
+        ),
+    ]),
     chapters: &[],
 };
