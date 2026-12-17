@@ -1,14 +1,7 @@
 use leptos::prelude::*;
 
 use crate::components::Paragraphs;
-use crate::models;
-
-const FOOTER: [models::Paragraph; 1] = [models::Paragraph::text(&[
-    models::TextFragment::text("Website made using "),
-    models::TextFragment::skill(models::Skill::Leptos),
-    models::TextFragment::text(" & "),
-    models::TextFragment::skill(models::Skill::Tailwind),
-])];
+use crate::content::layout::FOOTER;
 
 #[component]
 pub fn SiteFooter() -> impl IntoView {
