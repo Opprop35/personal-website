@@ -7,6 +7,7 @@
   --color-surface: #0a0a14;
   --color-surface-deep: #04040c;
   --color-surface-raised: #292934;
+  --color-surface-aside: #292934;
 
   --color-line: #21212c;
 
@@ -26,6 +27,34 @@
       opacity: 1;
     }
   }
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  html,
+  body {
+    margin: 0;
+    background: var(--color-surface);
+  }
+}
+
+.resume-light-mode {
+  --color-ink: #000000;
+  --color-ink-muted: #52525b;
+  --color-surface: #ffffff;
+  --color-surface-deep: #ffffff;
+  --color-surface-raised: #ececef;
+  --color-surface-aside: #ffffff;
+  --color-line: #a1a1aa;
+  --color-accent: #18181b;
 }
 
 @utility focus-ring {
@@ -58,21 +87,4 @@
 
 @utility image-link {
   @apply transition-transform duration-150 hover:scale-110 ease-nav focus-ring;
-}
-
-@page {
-  size: A4;
-  margin: 0;
-}
-
-@media print {
-  * {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-  html,
-  body {
-    margin: 0;
-    background: var(--color-surface);
-  }
 }

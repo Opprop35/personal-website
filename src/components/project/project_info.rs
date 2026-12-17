@@ -1,7 +1,7 @@
 use leptos::prelude::*;
 
 use crate::assets::image;
-use crate::components::{Labeled, Link, TextSizedImage};
+use crate::components::{Labeled, Link, SkillIcon, TextSizedImage};
 use crate::models;
 
 fn info_row(label: &'static str, value: impl IntoView) -> impl IntoView {
@@ -16,13 +16,11 @@ pub fn ProjectInfo(info: &'static models::Info) -> impl IntoView {
     let skills = info
         .skills
         .iter()
+        .copied()
         .map(|skill| {
             view! {
                 <Link href=skill.url() class="image-link" external=true>
-                    <TextSizedImage
-                        image=image(skill.image())
-                        alt=skill.alt()
-                    />
+                    <SkillIcon skill=skill />
                 </Link>
             }
         })

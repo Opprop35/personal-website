@@ -2,6 +2,7 @@ mod app;
 mod assets;
 mod components;
 mod content;
+mod resume_light_mode;
 mod locale;
 mod models;
 mod pages;

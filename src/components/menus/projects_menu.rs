@@ -1,10 +1,13 @@
 use leptos::prelude::*;
 
 use crate::components::menus::Menu;
+use crate::components::NavButton;
 use crate::content::projects::ProjectId;
 
 #[component]
 pub fn ProjectsMenu() -> impl IntoView {
+    let trigger = view! { <NavButton>"Projects"</NavButton> };
+
     let items = ProjectId::ALL
         .iter()
         .copied()
@@ -19,7 +22,7 @@ pub fn ProjectsMenu() -> impl IntoView {
         .collect_view();
 
     view! {
-        <Menu label="Projects">
+        <Menu trigger=trigger>
             {items}
         </Menu>
     }

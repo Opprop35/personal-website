@@ -53,9 +53,17 @@ impl Skill {
         }
     }
 
-    pub fn image(self) -> &'static str {
+    pub fn image(self, light: bool) -> &'static str {
+        if light {
+            self.light_image()
+        } else {
+            self.dark_image()
+        }
+    }
+
+    fn dark_image(self) -> &'static str {
         match self {
-            Self::Rust => "rust-logo.svg",
+            Self::Rust => "rust-logo-dark.svg",
             Self::Cpp => "cpp-logo.svg",
             Self::CSharp => "c-sharp.svg",
             Self::Leptos => "leptos-logo.svg",
@@ -64,8 +72,27 @@ impl Skill {
             Self::Git => "git-logo.svg",
             Self::Perforce => "perforce.svg",
             Self::ArchLinux => "arch-linux.svg",
-            Self::Bevy => "bevy-logo.svg",
-            Self::Unreal => "ue-logo.svg",
+            Self::Bevy => "bevy-logo-dark.svg",
+            Self::Unreal => "ue-logo-dark.svg",
+            Self::Godot => "godot-logo.svg",
+            Self::Aseprite => "aseprite.svg",
+            Self::Blender => "blender.svg",
+        }
+    }
+
+    fn light_image(self) -> &'static str {
+        match self {
+            Self::Rust => "rust-logo-light.svg",
+            Self::Cpp => "cpp-logo.svg",
+            Self::CSharp => "c-sharp.svg",
+            Self::Leptos => "leptos-logo.svg",
+            Self::Tailwind => "tailwind-logo.svg",
+            Self::LazyVim => "lazyvim.svg",
+            Self::Git => "git-logo.svg",
+            Self::Perforce => "perforce.svg",
+            Self::ArchLinux => "arch-linux.svg",
+            Self::Bevy => "bevy-logo-light.svg",
+            Self::Unreal => "ue-logo-light.svg",
             Self::Godot => "godot-logo.svg",
             Self::Aseprite => "aseprite.svg",
             Self::Blender => "blender.svg",

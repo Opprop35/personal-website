@@ -1,9 +1,7 @@
 use leptos::prelude::*;
 
-use crate::components::NavButton;
-
 #[component]
-pub fn Menu(label: &'static str, children: Children) -> impl IntoView {
+pub fn Menu(trigger: impl IntoView, children: Children) -> impl IntoView {
     let open = RwSignal::new(false);
     let wrapper = NodeRef::new();
 
@@ -16,7 +14,7 @@ pub fn Menu(label: &'static str, children: Children) -> impl IntoView {
             on:focusin=move |_| open.set(true)
             on:focusout=move |_| open.set(false)
         >
-            <NavButton>{label}</NavButton>
+            {trigger}
             <div
                 class=move || {
                     let state = if open.get() {
@@ -25,7 +23,7 @@ pub fn Menu(label: &'static str, children: Children) -> impl IntoView {
                         "invisible opacity-0"
                     };
                     format!(
-                        "absolute left-0 top-full z-50 min-w-56 transition-[opacity,visibility] duration-200 rounded-default border border-line bg-surface-deep p-1 shadow-lg {state}"
+                        "absolute left-0 top-full z-50 w-max transition-[opacity,visibility] duration-200 rounded-default border border-line bg-surface-deep p-1 shadow-lg {state}"
                     )
                 }
                 role="menu"

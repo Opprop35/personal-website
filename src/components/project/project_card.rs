@@ -1,7 +1,7 @@
 use leptos::prelude::*;
 
 use crate::assets::image;
-use crate::components::{Labeled, Link, ListParagraph, TextParagraph, TextSizedImage};
+use crate::components::{Labeled, Link, ListParagraph, SkillIcon, TextParagraph};
 use crate::models;
 
 #[component]
@@ -14,7 +14,7 @@ pub fn ProjectCard(project: &'static models::Project) -> impl IntoView {
         .map(|skill| {
             view! {
                 <Link href=skill.url() class="image-link" external=true>
-                    <TextSizedImage image=image(skill.image()) alt=skill.alt() />
+                    <SkillIcon skill=skill />
                 </Link>
             }
         })

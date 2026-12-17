@@ -2,13 +2,14 @@ use leptos::prelude::*;
 
 use crate::{
     assets::image,
-    components::{AsideSection, Experience, Link, SkillItem},
+    components::{AsideSection, DownloadButton, Experience, LightToggle, Link, SkillItem},
     content::{
         identity::{BIRTH_DATE, EMAIL, LOCATION, NAME, PHOTO, ROLE, WEBSITE},
         resume::RESUME,
     },
     locale::resume_label,
     models,
+    resume_light_mode::RESUME_LIGHT_MODE,
 };
 
 fn skill_items(skills: &[models::Skill]) -> impl IntoView {
@@ -30,6 +31,8 @@ fn text_items(items: &[&str]) -> impl IntoView {
 #[component]
 pub fn Page() -> impl IntoView {
     document().set_title(&format!("{}_{}-{}", NAME, ROLE, resume_label()));
+
+    let light = *RESUME_LIGHT_MODE;
 
     let projects = RESUME
         .experience
@@ -78,8 +81,15 @@ pub fn Page() -> impl IntoView {
 
     view! {
         <div class="flex overflow-x-auto overscroll-x-contain flex-1 min-h-0 print:overflow-visible">
-            <article class="flex flex-col mx-auto ring-1 shrink-0 w-[210mm] ring-line print:min-h-[297mm] print:overflow-hidden print:bg-surface print:ring-0">
-                <header class="flex items-center gap-[8mm] bg-surface-deep px-[12mm] py-[9mm]">
+            <article
+                class=move || {
+                    let mode = if light.get() { "resume-light-mode" } else { "" };
+                    format!(
+                        "flex flex-col mx-auto ring-1 shrink-0 w-[210mm] bg-surface text-ink ring-line print:min-h-[297mm] print:overflow-hidden print:ring-0 {mode}"
+                    )
+                }
+            >
+                <header class="flex items-center border-b gap-[8mm] bg-surface-deep px-[12mm] py-[9mm] border-line">
                     <img
                         src=image(PHOTO)
                         alt=format!("Portrait of {}", NAME)
@@ -89,27 +99,14 @@ pub fn Page() -> impl IntoView {
                         <h1 class="font-bold uppercase text-[26px] tracking-[0.06em]">{NAME}</h1>
                         <p class="mt-[1.5mm] text-[14px] text-ink-muted">{ROLE}</p>
                     </div>
-                    <button
-                        class="inline-flex gap-2 items-center py-2 px-3 print:hidden text-[12px] bg-button"
-                        on:click=|_| {
-                            window().print().ok();
-                        }
-                    >
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="currentColor"
-                            class="h-[1.1rem] w-[1.1rem]"
-                            role="img"
-                            aria-hidden="true"
-                        >
-                            <path d="M12 16 6 10h4V4h4v6h4l-6 6zm-7 4v-2h14v2H5z" />
-                        </svg>
-                        "Download PDF"
-                    </button>
+                    <div class="flex items-center gap-2 print:hidden">
+                        <LightToggle />
+                        <DownloadButton />
+                    </div>
                 </header>
 
                 <div class="flex flex-1">
-                    <aside class="w-[68mm] shrink-0 bg-surface-raised px-[7mm] py-[9mm]">
+                    <aside class="border-r w-[68mm] shrink-0 bg-surface-aside px-[7mm] py-[9mm] border-line">
                         <AsideSection title="Personal Details" children=personal_details />
                         {sections}
                     </aside>
