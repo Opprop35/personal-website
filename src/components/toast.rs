@@ -1,5 +1,4 @@
 use std::{
-    fmt::Display,
     sync::{
         atomic::{AtomicU64, Ordering},
         LazyLock,
@@ -41,10 +40,9 @@ pub fn Toasts() -> impl IntoView {
     }
 }
 
-pub fn create_toast(info: impl Display) {
+pub fn create_toast(message: String) {
     let toasts = *TOASTS;
     let id = NEXT_ID.fetch_add(1, Ordering::Relaxed);
-    let message = format!("{info}");
     toasts.write().push(Toast { id, message });
     set_timeout(
         move || {

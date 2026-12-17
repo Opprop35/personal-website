@@ -1,4 +1,4 @@
-use std::panic::{catch_unwind, set_hook, AssertUnwindSafe, PanicHookInfo};
+use std::panic::{set_hook, PanicHookInfo};
 
 use leptos::{prelude::*, tachys::view::iterators::StaticVec};
 use leptos_router::{components::*, path, MatchNestedRoutes, StaticSegment};
@@ -49,6 +49,6 @@ fn ProjectRoutes() -> impl MatchNestedRoutes + Clone {
 pub fn install_panic_hook() {
     set_hook(Box::new(move |info: &PanicHookInfo| {
         console_error_panic_hook::hook(info);
-        let _ = catch_unwind(AssertUnwindSafe(|| create_toast(info)));
+        create_toast(format!("{info}"));
     }));
 }
