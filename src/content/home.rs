@@ -17,13 +17,10 @@ pub const OLDER_PROJECTS: [ProjectId; 4] = [
 
 pub const INTRODUCTION: [models::Paragraph; 3] = [
     models::Paragraph::text(&[models::TextFragment::text(
-        "My name is Jesse, I'm a software engineer who has been programming for \
-         roughly nine years.",
+        "My name is Jesse, I'm a software engineer who has been programming for roughly nine years.",
     )]),
     models::Paragraph::text(&[models::TextFragment::text(
-        "I spent most of my career on games, game tooling, and learning game engine \
-         architecture. Having said that, recently I'm interested in exploring other areas of \
-         software engineering such as research software engineering and cyber security.",
+        "I spent most of my career on games, game tooling, and learning game engine architecture. Having said that, recently I'm interested in exploring research software engineering.",
     )]),
     models::Paragraph::text(&[
         models::TextFragment::text("My favourite tools at the moment are "),
