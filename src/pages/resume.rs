@@ -9,14 +9,13 @@ use crate::{
     },
     locale::resume_label,
     models,
-    resume_light_mode::RESUME_LIGHT_MODE,
 };
 
-fn skill_items(skills: &[models::Skill]) -> impl IntoView {
+fn skill_items(skills: &[models::Skill], light: RwSignal<bool>) -> impl IntoView {
     skills
         .iter()
         .copied()
-        .map(|skill| view! { <SkillItem skill=skill /> })
+        .map(|skill| view! { <SkillItem skill=skill light=light /> })
         .collect_view()
 }
 
@@ -32,7 +31,7 @@ fn text_items(items: &[&str]) -> impl IntoView {
 pub fn Page() -> impl IntoView {
     document().set_title(&format!("{}_{}-{}", NAME, ROLE, resume_label()));
 
-    let light = *RESUME_LIGHT_MODE;
+    let light = RwSignal::new(false);
 
     let projects = RESUME
         .experience
@@ -72,7 +71,7 @@ pub fn Page() -> impl IntoView {
         .iter()
         .copied()
         .map(|section| match section {
-            models::AsideSection::Skills(section) => view! { <AsideSection title=section.title inline=true children=skill_items(section.skills) /> }
+            models::AsideSection::Skills(section) => view! { <AsideSection title=section.title inline=true children=skill_items(section.skills, light) /> }
             .into_any(),
             models::AsideSection::Text(section) => view! { <AsideSection title=section.title children=text_items(section.items) /> }
             .into_any(),
@@ -100,7 +99,7 @@ pub fn Page() -> impl IntoView {
                         <p class="mt-[1.5mm] text-[14px] text-ink-muted">{ROLE}</p>
                     </div>
                     <div class="flex items-center gap-2 print:hidden">
-                        <LightToggle />
+                        <LightToggle light=light />
                         <DownloadButton />
                     </div>
                 </header>

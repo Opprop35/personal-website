@@ -1,10 +1,7 @@
 use leptos::prelude::*;
 
-use crate::resume_light_mode::RESUME_LIGHT_MODE;
-
 #[component]
-pub fn LightToggle() -> impl IntoView {
-    let light = *RESUME_LIGHT_MODE;
+pub fn LightToggle(light: RwSignal<bool>) -> impl IntoView {
 
     view! {
         <button

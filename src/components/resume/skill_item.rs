@@ -1,11 +1,10 @@
 use leptos::prelude::*;
 
 use crate::components::{Link, SkillIcon};
-use crate::{models, resume_light_mode::RESUME_LIGHT_MODE};
+use crate::models;
 
 #[component]
-pub fn SkillItem(skill: models::Skill) -> impl IntoView {
-    let light = *RESUME_LIGHT_MODE;
+pub fn SkillItem(skill: models::Skill, light: RwSignal<bool>) -> impl IntoView {
     view! {
         <li>
             <Link
