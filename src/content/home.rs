@@ -20,7 +20,7 @@ pub const INTRODUCTION: [models::Paragraph; 3] = [
         "My name is Jesse, I'm a software engineer who has been programming for roughly nine years.",
     )]),
     models::Paragraph::text(&[models::TextFragment::text(
-        "I spent most of my career on games, game tooling, and learning game engine architecture. Having said that, recently I'm interested in exploring research software engineering.",
+        "I spent most of my career on games, game tooling, and learning game engine architecture. Having said that, recently I'm also interested in exploring research software engineering.",
     )]),
     models::Paragraph::text(&[
         models::TextFragment::text("My favourite tools at the moment are "),
