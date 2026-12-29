@@ -29,7 +29,7 @@ fn text_items(items: &[&str]) -> impl IntoView {
 
 #[component]
 pub fn Page() -> impl IntoView {
-    document().set_title(&format!("{}_{}-{}", NAME, ROLE, resume_label()));
+    document().set_title(&format!("{} - {} - {}", NAME, ROLE, resume_label()));
 
     let light = RwSignal::new(false);
 
@@ -71,23 +71,29 @@ pub fn Page() -> impl IntoView {
         .iter()
         .copied()
         .map(|section| match section {
-            models::AsideSection::Skills(section) => view! { <AsideSection title=section.title inline=true children=skill_items(section.skills, light) /> }
+            models::AsideSection::Skills(section) => view! {
+                <AsideSection
+                    title=section.title
+                    inline=true
+                    children=skill_items(section.skills, light)
+                />
+            }
             .into_any(),
-            models::AsideSection::Text(section) => view! { <AsideSection title=section.title children=text_items(section.items) /> }
-            .into_any(),
+            models::AsideSection::Text(section) => {
+                view! { <AsideSection title=section.title children=text_items(section.items) /> }
+                    .into_any()
+            }
         })
         .collect_view();
 
     view! {
         <div class="flex overflow-x-auto overscroll-x-contain flex-1 min-h-0 print:overflow-visible">
-            <article
-                class=move || {
-                    let mode = if light.get() { "resume-light-mode" } else { "" };
-                    format!(
-                        "flex flex-col mx-auto ring-1 shrink-0 w-[210mm] bg-surface text-ink ring-line print:min-h-[297mm] print:overflow-hidden print:ring-0 {mode}"
-                    )
-                }
-            >
+            <article class=move || {
+                let mode = if light.get() { "resume-light-mode" } else { "" };
+                format!(
+                    "flex flex-col mx-auto ring-1 shrink-0 w-[210mm] bg-surface text-ink ring-line print:min-h-[297mm] print:overflow-hidden print:ring-0 {mode}",
+                )
+            }>
                 <header class="flex items-center border-b gap-[8mm] bg-surface-deep px-[12mm] py-[9mm] border-line">
                     <img
                         src=image(PHOTO)
@@ -98,9 +104,9 @@ pub fn Page() -> impl IntoView {
                         <h1 class="font-bold uppercase text-[26px] tracking-[0.06em]">{NAME}</h1>
                         <p class="mt-[1.5mm] text-[14px] text-ink-muted">{ROLE}</p>
                     </div>
-                    <div class="flex items-center gap-2 print:hidden">
+                    <div class="flex gap-2 items-center print:hidden">
                         <LightToggle light=light />
-                        <DownloadButton />
+                        <DownloadButton light=light />
                     </div>
                 </header>
 

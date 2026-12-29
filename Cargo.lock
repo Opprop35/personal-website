@@ -947,8 +947,10 @@ name = "personal-website"
 version = "0.1.0"
 dependencies = [
  "console_error_panic_hook",
+ "js-sys",
  "leptos",
  "leptos_router",
+ "wasm-bindgen",
  "web-sys",
 ]
 
